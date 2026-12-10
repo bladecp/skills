@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1300" viewBox="0 0 1520 1300" role="img" aria-labelledby="title desc">
 <title id="title">How the BladeCP Agent Skills work</title>
-<desc id="desc">Your AI agent loads the BladeCP Agent Skills. The bladecp skill picks the right tool and points to the documentation, bladecp-migrate runs the BladeCP CLI to migrate a cPanel backup up to the preview, and bladecp-servers reads the account through the BladeCP MCP. The MCP at mcp.bladecp.com/mcp offers the documentation and public tools without a key and eight read-only account tools with a sign-in with BladeCP or the key from BLADECP_API_KEY, calling the Customer API at api.bladecp.com. Every skill reads BladeCP Developers at developers.bladecp.com. Approving, cancelling and retrying a migration stay with you.</desc>
+<desc id="desc">Your AI agent loads the BladeCP Agent Skills. The bladecp skill picks the right tool and points to the documentation, bladecp-migrate runs the BladeCP CLI to migrate a cPanel backup up to the preview, and bladecp-servers reads the account through the BladeCP MCP. The MCP at mcp.bladecp.com/mcp offers the documentation and public tools without a key and sixteen read-only account tools with a sign-in with BladeCP or the key from BLADECP_API_KEY, calling the Customer API at api.bladecp.com. Every skill reads BladeCP Developers at developers.bladecp.com. Approving, cancelling and retrying a migration stay with you.</desc>
 <defs>
 <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0f2b"/><stop offset="1" stop-color="#0a0a1d"/></linearGradient>
 <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
@@ -73,7 +73,7 @@
 <text x="1186" y="430" font-size="17" font-weight="500" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">mcp.bladecp.com/mcp</text>
 <path d="M1186 458H1442" stroke="#fff" stroke-opacity=".08"/>
 <text x="1186" y="494" font-size="18" fill="#c9cbea">No key: documentation tools</text>
-<text x="1186" y="524" font-size="18" fill="#a5a6c9">Your key: 8 account tools</text>
+<text x="1186" y="524" font-size="18" fill="#a5a6c9">Your key: 16 account tools</text>
 <rect x="1186" y="562" width="163.33" height="34" rx="17" fill="#6366f1" fill-opacity=".16" stroke="#a5b4fc" stroke-opacity=".25"/>
 <text x="1267.66" y="584" font-size="15" font-weight="650" fill="#a5b4fc" text-anchor="middle">HTTPS · read-only</text>
 <rect x="1164" y="672" width="300" height="148" rx="18" fill="#111127" stroke="#25254a"/><use href="#i-cloud" x="1186" y="693" width="28" height="28" color="#818cf8"/><text x="1186" y="748" font-size="23" font-weight="650" fill="#f5f5ff">Customer API</text><text x="1186" y="780" font-size="17" font-weight="500" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">api.bladecp.com/api/v1</text><text x="1186" y="808" font-size="18" fill="#a5a6c9">Called with your key</text>

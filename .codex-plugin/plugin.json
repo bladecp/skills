@@ -1,8 +1,8 @@
 {
   "name": "bladecp",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "license": "MIT",
-  "description": "BladeCP skills and MCP server for AI agents: migrate cPanel sites, manage servers, domains, apps and WordPress with the BladeCP CLI, operate your customers' services as a BladeCP partner, and read the BladeCP Developers documentation.",
+  "description": "BladeCP skills and MCP server for AI agents: migrate cPanel sites, manage servers, domains, apps and WordPress with the BladeCP CLI, operate your customers' services as a BladeCP partner, write code that calls BladeCP AI models, and read the BladeCP Developers documentation.",
   "author": {
     "name": "BladeCP",
     "url": "https://bladecp.com"
@@ -21,14 +21,15 @@
     "whmcs",
     "webhooks",
     "cli",
-    "mcp"
+    "mcp",
+    "ai-models"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "BladeCP",
-    "shortDescription": "BladeCP migrations, servers and partner tools",
-    "longDescription": "Migrate a cPanel full backup to BladeCP with the BladeCP CLI and follow it up to the private preview, inspect servers, usage, domains and migrations through the read-only BladeCP MCP, manage domains, apps and WordPress updates, operate your customers' servers, BladeCP Vibe accounts, marketplace, webhooks and migrations as a BladeCP partner, reach any Customer API route with bladecp api, and read the BladeCP Developers documentation without leaving your agent. Changes run only when you ask for them.",
+    "shortDescription": "BladeCP migrations, servers, partner tools and AI models",
+    "longDescription": "Migrate a cPanel full backup to BladeCP with the BladeCP CLI and follow it up to the private preview, inspect servers, usage, domains and migrations through the read-only BladeCP MCP, manage domains, apps and WordPress updates, operate your customers' servers, BladeCP Vibe accounts, marketplace, webhooks and migrations as a BladeCP partner, reach any Customer API route with bladecp api, write code that calls the OpenAI-compatible BladeCP AI models with a model key, and read the BladeCP Developers documentation without leaving your agent. Changes run only when you ask for them.",
     "developerName": "BladeCP",
     "category": "Developer Tools",
     "capabilities": [

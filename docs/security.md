@@ -14,6 +14,10 @@ This page describes what the BladeCP Agent Skills let an agent do, how your API 
 | Cancel or delete your own server | Not through the skills: you ask for it in the BladeCP Hub, on the page of the server, and the agent explains how with `explain_server_closing` | Only you, in the Hub |
 | Create, change, suspend, cancel, delete or terminate a customer's service; manage webhooks; act on partner migrations | The BladeCP CLI partner commands (`bladecp partner`), with a partner key | Only you, with an explicit instruction for that item |
 | Call any other Customer API route | The BladeCP CLI (`bladecp api`) | Reads freely; changes only on your instruction |
+| Call the BladeCP AI models | Code that reads your model key from `BLADECP_AI_KEY` (skill `bladecp-ai-models`); every call is paid from your balance | You ask for it; the agent never sees the key |
+| Read GPU machines, model keys, AI usage and limits, the balance and live GPU and model prices | The read-only MCP tools or the BladeCP CLI (`bladecp gpu`, `bladecp ai`, `bladecp balance`) | The agent, after you sign in |
+| Create, hibernate, restore or delete a GPU machine; create, change or revoke a model key; set spend caps and budgets | The BladeCP CLI 0.5.0, only while actions that spend money are on in the BladeCP Hub, under API keys | Only you, with an explicit instruction for that machine or key; the agent states the cost first and leaves the text of a new model key to you |
+| Top up the balance | Not through the skills: no command or tool adds money | Only you, in the Hub |
 
 The BladeCP MCP is read-only. It cannot upload backups or create, approve, cancel or retry migrations. With `--json`, the BladeCP CLI never asks before a change, so the skills send a change only after you asked for it.
 
@@ -26,6 +30,8 @@ The BladeCP MCP is read-only. It cannot upload backups or create, approve, cance
 - Read before writing: the agent shows the current state and what will change before it sends a change.
 - Webhook signing secrets and one-time sign-in links are credentials: the agent hands them to you once and never writes them to files, logs, commits or summaries.
 - Every call is real. There is no test mode, so the agent does not run commands that change anything just to see what happens.
+- Actions that spend money (GPU machines, model keys) are off until you turn them on in the BladeCP Hub, under API keys, and sign in to the BladeCP CLI again. With them off, the CLI refuses those changes with `spend_actions_disabled`, and the agent never turns them on for you.
+- A call to the AI models spends your balance. The agent runs one only when you ask, once, with a small `max_tokens`, and never in a loop. Model keys (`bcp_ai_`) follow the same rules as API keys: the code reads them from `BLADECP_AI_KEY`.
 
 Skills guide the agent; they are not a security boundary. Keep your agent's own permission prompts on for commands that change anything, such as `bladecp migrate`, `bladecp migrations approve` and the `bladecp partner` commands.
 
@@ -48,7 +54,7 @@ This repository contains no secrets. Its configuration files only reference vari
 
 ## Verify what you install
 
-- The plugin is plain text: four `SKILL.md` files, JSON manifests and SVG icons. It defines no hooks, starts no local process and adds no executable to your agent. `scripts/check-public-tree.sh` is a repository check for contributors; agents never run it.
+- The plugin is plain text: five `SKILL.md` files, JSON manifests and SVG icons. It defines no hooks, starts no local process and adds no executable to your agent. `scripts/check-public-tree.sh` is a repository check for contributors; agents never run it.
 - Each MCP configuration file declares a single server, `bladecp`, at `https://mcp.bladecp.com/mcp`.
 - Release archives come with `SHA256SUMS`. Check the archive with `shasum -a 256 -c SHA256SUMS` before you install it; see [Install from a release archive](installation.md#install-from-a-release-archive).
 

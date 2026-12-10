@@ -34,9 +34,13 @@
 | `bladecp whoami --json` exits with code 3 | You are not signed in. Run `bladecp login` in your own terminal. |
 | The browser does not open on `bladecp login` | Run `bladecp login --no-browser` and open the address it prints on the same computer. |
 | A migration stops with exit code 10 | BladeCP is waiting for you, for example to confirm the domain. The skill `bladecp-migrate` explains the next step. |
-| A command is unknown, such as `bladecp domains` or `bladecp partner` | The CLI is older than 0.4.0. Run `bladecp update`, or use `npx -y @bladecp/cli@0.4.3`. |
+| A command is unknown, such as `bladecp domains` or `bladecp partner` | The CLI is older than 0.4.0. Run `bladecp update`, or use `npx -y @bladecp/cli@0.5.0`. |
 | A command exits with code 11 (`update_required`) | BladeCP no longer accepts this CLI version. Update it as above. |
 | A partner command exits with code 4 (`partner_only`) | The key in use is not a partner key. Set `BLADECP_API_KEY` to a partner key, created in the partner area of the Hub, and start a new session. |
+| A GPU or model key command stops with `spend_actions_disabled` | Actions that spend money are off. Turn them on in the BladeCP Hub, under API keys, then run `bladecp login` again. |
+| A GPU command stops with `insufficient_balance` or `wallet_required` | The balance does not cover the machine; the error says how much is missing. Top up in the BladeCP Hub; the CLI never tops up. |
+| A call to the AI models answers `401 invalid_api_key` | The key is not a model key, or it was revoked. The AI models take only a model key (`bcp_ai_`), created in the BladeCP Hub under AI models, in `BLADECP_AI_KEY`; `BLADECP_API_KEY` does not open them. |
+| A call to the AI models answers `402` or `429` with `insufficient_quota` | The balance (`402`), a key cap or the account budget (`429`) does not pay for the request. Top up or raise the limit in the BladeCP Hub; retrying does not help. See [Errors and limits](https://developers.bladecp.com/ai-models/errors-and-limits). |
 | A command exits with code 4 (`insufficient_scope`) | The key lacks the permission for that action. `bladecp whoami --json` shows its scopes and `bladecp api list --json` the scopes of each route. |
 
 For the complete CLI behavior, see the [BladeCP CLI documentation](https://developers.bladecp.com/cli).

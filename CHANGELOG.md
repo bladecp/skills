@@ -2,6 +2,35 @@
 
 All notable changes to BladeCP Agent Skills are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-10
+
+The BladeCP CLI 0.5.0 and the BladeCP MCP 0.5.0 bring GPU on demand, the AI models and the balance, and partners can resell both through WHMCS.
+
+### Added
+
+- This release also brings everything in 0.3.0, which was not published on its own: the new `bladecp-ai-models` skill and the fix for the scopes that `bladecp login` saves.
+- Skill `bladecp-servers`: the ten new read-only tools of BladeCP MCP 0.5.0, now 24 in all: `list_gpu_catalog` and `list_ai_models` with live prices and no sign-in, and `list_gpu_machines`, `get_gpu_machine`, `list_gpu_ssh_keys`, `list_ai_keys`, `get_ai_usage`, `get_ai_limits`, `get_balance` and `list_balance_entries`. A new section runs GPU machines with the BladeCP CLI: catalog, create, hibernate, restore, reboot, delete, SSH keys and the balance.
+- Skill `bladecp-ai-models`: reading and managing model keys, usage and the account budgets with `bladecp ai`. The agent leaves `bladecp ai keys create` to the user, because it prints the key text once.
+- Skill `bladecp-partner`: GPU on demand and AI models sold to a partner's customers through WHMCS: the usage account, the customer's credit as the ceiling, the partner balance, the sale margin, what the partner sees in the Hub and the new webhook events, and the fifteen `bladecp partner usage` commands of the BladeCP CLI 0.5.0 (accounts, spend, machines, keys, settlements, catalog, partner balance, limits, suspend, reactivate, hibernate every machine and open the customer's panel). No command ends a usage account: it ends with the WHMCS service.
+
+### Changed
+
+- Skill `bladecp`: the BladeCP CLI and the BladeCP MCP read GPU machines, model keys, AI usage and the balance, and the CLI changes them only while actions that spend money are on in the Hub. Top-ups stay in the Hub. `bladecp login` saves twelve personal scopes (`gpu:read`, `ai:read` and `wallet:read` are new), plus `gpu:write` and `ai:write` with the switch on. `recommend_plan` now points to GPU on demand and the AI models.
+- When the BladeCP CLI is not installed, the skills run `npx -y @bladecp/cli@0.5.0`.
+
+## [0.3.0] - 2026-12-09
+
+A new skill for the BladeCP AI models, and the base skill knows GPU on demand, the AI models and the prepaid balance.
+
+### Added
+
+- Skill `bladecp-ai-models`: write, run and fix code that calls the OpenAI-compatible BladeCP AI models. It covers the base URL, the model key (`bcp_ai_`) in `BLADECP_AI_KEY` and where the user creates it, a first call in curl, Python and Node.js, `max_tokens` and the `x-bladecp-max-tokens` header, the key cap, the account budget, the balance and the rate limits, every common error with what to do and models that leave the catalog. A call runs only when the user asks, and the agent never handles the key.
+- Skill `bladecp`: GPU on demand, AI models and the prepaid balance, with their pages in the Hub and in the docs, the difference between a model key and a Customer API key, and what is true today: the BladeCP CLI, the BladeCP MCP and the Customer API do not manage GPU machines, model keys or the balance.
+
+### Fixed
+
+- `bladecp login` saves a key with nine personal scopes, not four: the skills now list `domains:write`, `wordpress:write`, `apps:read`, `apps:install` and `components:read` too.
+
 ## [0.2.2] - 2026-10-20
 
 Ready for the plugin directories.

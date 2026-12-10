@@ -13,7 +13,7 @@ This guide installs the BladeCP Agent Skills and connects the BladeCP MCP server
 
 Without a key, the BladeCP MCP server lists every tool. The documentation tools (`search_docs`, `get_doc_page` and `list_doc_pages`), `recommend_plan`, `explain_migration` and `explain_server_closing` work, and an account tool answers with a sign-in request: agents that support MCP sign-in, such as Claude Code, open the BladeCP sign-in in your browser, where you allow read-only access (`bladecp:read`). You can disconnect it later in your BladeCP account, under [Connected apps](https://secure.bladecp.com/account/applications). With a key, the read-only account tools work right away. To create the key and expose it as `BLADECP_API_KEY`, follow [API key](../README.md#api-key) in the README.
 
-The `bladecp-migrate` skill runs the BladeCP CLI with `npx @bladecp/cli@0.4.3`, so the machine needs Node.js 20 or later. The CLI signs in on its own with `bladecp login`.
+The `bladecp-migrate` skill runs the BladeCP CLI with `npx @bladecp/cli@0.5.0`, so the machine needs Node.js 20 or later. The CLI signs in on its own with `bladecp login`.
 
 ## Claude Code
 
@@ -96,7 +96,7 @@ To try it without importing, copy the repository, or the `bladecp` folder of a r
 
 The variable must be visible to the Cursor process. If the account tools do not show up, open Cursor from a terminal where the variable is exported. If the plugin's `bladecp` server also shows up, turn it off in **Customize** to avoid duplicate documentation tools.
 
-**Check.** **Customize** lists the `bladecp` plugin with four skills, and the MCP list shows `bladecp`.
+**Check.** **Customize** lists the `bladecp` plugin with five skills, and the MCP list shows `bladecp`.
 
 **Update and remove.** Manage the plugin in **Customize**. For a local copy, replace the folder and reload the window.
 
@@ -110,7 +110,7 @@ Install the plugin from the repository:
 agy plugin install https://github.com/bladecp/skills
 ```
 
-Inside a session, `/plugin` opens the plugin manager. The plugin installs the four skills and the BladeCP MCP server without a key, from `mcp_config.json`: the documentation and public tools work, and the account tools ask for the BladeCP sign-in where Antigravity supports it. In the Antigravity app and IDE, you can also copy the plugin folder to `~/.gemini/config/plugins/bladecp`.
+Inside a session, `/plugin` opens the plugin manager. The plugin installs the five skills and the BladeCP MCP server without a key, from `mcp_config.json`: the documentation and public tools work, and the account tools ask for the BladeCP sign-in where Antigravity supports it. In the Antigravity app and IDE, you can also copy the plugin folder to `~/.gemini/config/plugins/bladecp`.
 
 **Key.** Antigravity does not document environment variable expansion in MCP headers. To use the account tools with your key, run this in your own terminal, not through an agent:
 
@@ -120,7 +120,7 @@ agy mcp add --header "X-API-KEY: $BLADECP_API_KEY" bladecp-account https://mcp.b
 
 Your shell expands the variable when the command runs, so the key is stored as a value in `~/.gemini/config/mcp_config.json`. Keep that file private, for example with `chmod 600 ~/.gemini/config/mcp_config.json`, and run the command again after you rotate the key. The documentation tools then appear twice, once per server.
 
-**Check.** `agy plugin list` shows `bladecp` with 4 skills and 1 MCP server, and `agy mcp list` shows `bladecp-account` when you added it.
+**Check.** `agy plugin list` shows `bladecp` with 5 skills and 1 MCP server, and `agy mcp list` shows `bladecp-account` when you added it.
 
 **Update.** Run the install command again.
 
@@ -130,7 +130,7 @@ References: [Plugins](https://antigravity.google/docs/plugins), [Agent skills](h
 
 ## OpenCode
 
-OpenCode loads skills from folders. Copy the four skills to your global skills folder:
+OpenCode loads skills from folders. Copy the five skills to your global skills folder:
 
 ```sh
 git clone --depth 1 https://github.com/bladecp/skills.git bladecp-skills
@@ -160,7 +160,7 @@ For a single project, copy them to `.opencode/skills/` in that project instead. 
 
 With `"oauth": false`, OpenCode uses the key and does not open the BladeCP sign-in. If the variable is not set, OpenCode sends an empty value, and only the tools that need no sign-in work.
 
-**Check.** `opencode debug skill` lists `bladecp`, `bladecp-migrate`, `bladecp-partner` and `bladecp-servers`, and `opencode mcp list` shows `bladecp`.
+**Check.** `opencode debug skill` lists `bladecp`, `bladecp-ai-models`, `bladecp-migrate`, `bladecp-partner` and `bladecp-servers`, and `opencode mcp list` shows `bladecp`.
 
 **Update.** Pull the repository again and repeat the copy, or run `npx -y skills update -g`.
 

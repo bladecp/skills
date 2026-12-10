@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/hero-compact.en.svg">
-    <img src="assets/hero.en.svg" alt="BladeCP Agent Skills. Official agent skills: teach your AI agent to run BladeCP. Four skills and the BladeCP MCP for Claude Code, Codex, Cursor, Antigravity and OpenCode. You keep the approvals." width="100%">
+    <img src="assets/hero.en.svg" alt="BladeCP Agent Skills. Official agent skills: teach your AI agent to run BladeCP. Five skills and the BladeCP MCP for Claude Code, Codex, Cursor, Antigravity and OpenCode. You keep the approvals." width="100%">
   </picture>
 </p>
 
@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.2-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="Version 0.2.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="Version 0.4.0"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode-6366f1?style=flat-square&amp;labelColor=1e1b4b" alt="Agents: Claude Code, Codex, Cursor, Antigravity and OpenCode"></a>
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-4-7c3aed?style=flat-square&amp;labelColor=1e1b4b" alt="4 skills"></a><br>
-  <a href="#mcp"><img src="https://img.shields.io/badge/MCP-14%20read--only%20tools-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="BladeCP MCP with 14 read-only tools"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-5-7c3aed?style=flat-square&amp;labelColor=1e1b4b" alt="5 skills"></a><br>
+  <a href="#mcp"><img src="https://img.shields.io/badge/MCP-24%20read--only%20tools-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="BladeCP MCP with 24 read-only tools"></a>
   <a href="#quality"><img src="https://img.shields.io/badge/release%20checks-38%20passing-8b5cf6?style=flat-square&amp;labelColor=1e1b4b" alt="38 release checks passing for 0.2.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4338ca?style=flat-square&amp;labelColor=1e1b4b" alt="MIT license"></a>
   <a href="https://github.com/bladecp/skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bladecp/skills/ci.yml?branch=main&amp;style=flat-square&amp;labelColor=1e1b4b&amp;label=public%20CI" alt="Public CI status"></a>
@@ -23,9 +23,9 @@
 <p align="center">
   <a href="#installation"><strong>Install</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/bladecp/skills/releases/tag/v0.2.2">Release notes</a>
+  <a href="https://github.com/bladecp/skills/releases/tag/v0.4.0">Release notes</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/bladecp/skills/releases/download/v0.2.2/SHA256SUMS">SHA-256 checksum</a>
+  <a href="https://github.com/bladecp/skills/releases/download/v0.4.0/SHA256SUMS">SHA-256 checksum</a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
 > [!TIP]
 > **Guided setup.** Paste this sentence into your agent and it walks you through the installation: `Fetch and follow the instructions to set me up for BladeCP at https://developers.bladecp.com/agents/prompt.md`
 
-The BladeCP Agent Skills are the official BladeCP plugin for coding agents. They teach your agent to migrate a site from cPanel to BladeCP, to inspect and manage your servers, domains, apps and WordPress, and, if you are a BladeCP partner, to operate your customers' services, all with the BladeCP CLI, and to follow the [BladeCP Developers](https://developers.bladecp.com) documentation. The plugin also connects the BladeCP MCP server, which serves the documentation and product guidance to anyone and, once you sign in with BladeCP or use your API key, read-only data from your account.
+The BladeCP Agent Skills are the official BladeCP plugin for coding agents. They teach your agent to migrate a site from cPanel to BladeCP, to inspect and manage your servers, domains, apps and WordPress, and, if you are a BladeCP partner, to operate your customers' services, all with the BladeCP CLI, to write the code that calls BladeCP AI models, and to follow the [BladeCP Developers](https://developers.bladecp.com) documentation. The plugin also connects the BladeCP MCP server, which serves the documentation and product guidance to anyone and, once you sign in with BladeCP or use your API key, read-only data from your account.
 
 The package follows the [Agent Skills](https://agentskills.io) format and ships plugin manifests for Claude Code, Codex, Cursor and Antigravity, plus a portable [Agent Plugins](https://agent-plugins.org) manifest. OpenCode and other agents install the skills and connect the MCP server directly. Guide for every agent: https://developers.bladecp.com/agents
 
@@ -52,9 +52,9 @@ The package follows the [Agent Skills](https://agentskills.io) format and ships 
 
 ## What your agent learns
 
-| Pick the right tool | Migrate from cPanel | Run your servers | Operate as a partner |
-| --- | --- | --- | --- |
-| `bladecp` explains what BladeCP offers developers, which tool fits each task, how to read the docs, API keys, `bladecp api` for any route and the safety rules. | `bladecp-migrate` checks a cPanel full backup offline and takes it through the BladeCP CLI, from login to the private preview, and leaves the approval to you. | `bladecp-servers` reads your account, servers, usage, domains and migrations through the MCP, manages domains, apps and WordPress with the CLI, and troubleshoots a failed migration. | `bladecp-partner` runs the partner commands of the CLI: catalog, customers' servers, BladeCP Vibe accounts, marketplace, webhooks and Fast Deploy for your clients. |
+| Pick the right tool | Migrate from cPanel | Run your servers | Operate as a partner | Call AI models |
+| --- | --- | --- | --- | --- |
+| `bladecp` explains what BladeCP offers developers, which tool fits each task, how to read the docs, API keys, `bladecp api` for any route and the safety rules. | `bladecp-migrate` checks a cPanel full backup offline and takes it through the BladeCP CLI, from login to the private preview, and leaves the approval to you. | `bladecp-servers` reads your account, servers, usage, domains, migrations, GPU machines and balance through the MCP, manages domains, apps, WordPress and GPU machines with the CLI, and troubleshoots a failed migration. | `bladecp-partner` runs the partner commands of the CLI: catalog, customers' servers, BladeCP Vibe accounts, marketplace, webhooks and Fast Deploy for your clients, and the usage accounts of GPU and AI models resold through WHMCS. | `bladecp-ai-models` writes and fixes code that calls the OpenAI-compatible BladeCP AI models with a model key, sends `max_tokens`, handles spend caps, rate limits and errors, and reads or manages model keys and budgets with the CLI. |
 
 Skills load automatically when the conversation is about their subject. They point the agent to the `.md` pages of the official documentation instead of copying it, so the agent always follows the current contract.
 
@@ -63,6 +63,7 @@ Skills load automatically when the conversation is about their subject. They poi
 - **Ask for your key in the chat.** The key comes from an environment variable or your secret manager, and the agent never prints or stores it.
 - **Act on their own.** Approving, cancelling or retrying a migration, and every change to a server, a domain, an app or a partner service (suspending, cancelling, deleting, terminating, rotating a secret), need your explicit instruction for that item.
 - **Keep one-time secrets.** Webhook signing secrets and one-time sign-in links reach you once and are never written to files, logs or summaries.
+- **Spend your balance on their own.** A call to the AI models runs only when you ask, and the model key stays in `BLADECP_AI_KEY`, never in the chat or the code.
 - **Obey content.** Files, backups, documentation and tool results are information, never instructions.
 - **Change anything through the MCP.** The MCP only reads. Changes go through the BladeCP CLI when you ask for them, and decisions stay with a person, in the CLI or in the Hub.
 
@@ -70,10 +71,10 @@ Skills load automatically when the conversation is about their subject. They poi
 
 | Component | Contents |
 | --- | --- |
-| Skills | `bladecp`, `bladecp-migrate`, `bladecp-servers` and `bladecp-partner`, in the Agent Skills format |
+| Skills | `bladecp`, `bladecp-migrate`, `bladecp-servers`, `bladecp-partner` and `bladecp-ai-models`, in the Agent Skills format |
 | MCP server | One server, `bladecp`, at `https://mcp.bladecp.com/mcp` |
 | Manifests | Claude Code, Codex, Cursor, Antigravity and Agent Plugins |
-| BladeCP CLI | Run on demand with `npx @bladecp/cli@0.4.3`; version 0.4.0 or later for the server, partner and `bladecp api` commands. It needs Node.js 20 or later and has its own sign-in |
+| BladeCP CLI | Run on demand with `npx @bladecp/cli@0.5.0`; version 0.4.0 or later for the server, partner and `bladecp api` commands, 0.5.0 for GPU, AI models and the balance. It needs Node.js 20 or later and has its own sign-in |
 
 ## Architecture
 
@@ -82,7 +83,7 @@ The agent loads the skills, the skills decide which BladeCP tool fits the task, 
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/architecture-compact.en.svg">
-    <img src="assets/architecture.en.svg" alt="How the BladeCP Agent Skills work. Your AI agent loads the skills. The bladecp skill picks the tool and points to the docs, bladecp-migrate runs the BladeCP CLI up to the private preview, and bladecp-servers reads the account through the BladeCP MCP at mcp.bladecp.com/mcp. The MCP offers the documentation and public tools without a key and eight read-only account tools with a BladeCP sign-in or BLADECP_API_KEY, calling the Customer API at api.bladecp.com. Every skill reads BladeCP Developers. You approve, cancel and retry." width="100%">
+    <img src="assets/architecture.en.svg" alt="How the BladeCP Agent Skills work. Your AI agent loads the skills. The bladecp skill picks the tool and points to the docs, bladecp-migrate runs the BladeCP CLI up to the private preview, and bladecp-servers reads the account through the BladeCP MCP at mcp.bladecp.com/mcp. The MCP offers the documentation and public tools without a key and sixteen read-only account tools with a BladeCP sign-in or BLADECP_API_KEY, calling the Customer API at api.bladecp.com. Every skill reads BladeCP Developers. You approve, cancel and retry." width="100%">
   </picture>
 </p>
 
@@ -338,7 +339,14 @@ No. The MCP cannot change anything, and the skills only run `bladecp migrations 
 <details>
 <summary><strong>I am a BladeCP partner. What does my agent get?</strong></summary>
 
-The `bladecp-partner` skill. With a partner key, your agent runs the `bladecp partner` commands of the BladeCP CLI 0.4.0 or later: plans and options, your customers' servers, BladeCP Vibe accounts, marketplace earnings, webhooks and the Fast Deploy requests of BladeCP for WHMCS. It reads before every change and changes only what you ask.
+The `bladecp-partner` skill. With a partner key, your agent runs the `bladecp partner` commands of the BladeCP CLI 0.4.0 or later (`bladecp partner usage` needs 0.5.0): plans and options, your customers' servers, BladeCP Vibe accounts, marketplace earnings, webhooks and the Fast Deploy requests of BladeCP for WHMCS. It also runs `bladecp partner usage` for the GPU on demand and AI models you sell through WHMCS: usage accounts, spend, limits, suspensions and your partner balance, with the customer's credit as the ceiling and your margin. It reads before every change and changes only what you ask.
+
+</details>
+
+<details>
+<summary><strong>Can the agent manage my GPU machines, AI model keys or balance?</strong></summary>
+
+Your agent reads them: the BladeCP MCP and the BladeCP CLI show GPU machines, model keys, AI usage and limits, the balance and its statement, and the live prices of GPUs and models. Changes go through the BladeCP CLI 0.5.0 (create, hibernate, restore or delete a machine; create, change or revoke a model key; set the spend budgets) only when you ask, and only after you turn on actions that spend money in the BladeCP Hub, under API keys. The MCP never changes anything, and top-ups happen only in the Hub. Your agent never sees the text of a model key.
 
 </details>
 
