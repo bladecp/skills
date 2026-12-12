@@ -2,6 +2,14 @@
 
 All notable changes to BladeCP Agent Skills are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-12
+
+Closing a server now says what actually happens to its data.
+
+### Changed
+
+- Skills `bladecp` and `bladecp-servers`: when the user asks to cancel or delete a server, the agent says what happens, as `explain_server_closing` of the BladeCP MCP now returns it. The server is suspended (at once or at the end of the paid period), its data is kept for 30 days and then deleted, and the cancellation can be undone in the BladeCP Hub during those 30 days. Deleting it now in the Hub is immediate and final. The skills no longer say that the BladeCP team gets in touch before anything is deleted.
+
 ## [0.4.0] - 2026-12-10
 
 The BladeCP CLI 0.5.0 and the BladeCP MCP 0.5.0 bring GPU on demand, the AI models and the balance, and partners can resell both through WHMCS.
