@@ -6,7 +6,7 @@ This guide installs the BladeCP Agent Skills and connects the BladeCP MCP server
 | --- | --- | --- | --- |
 | Claude Code | Plugin | Plugin | Read from `BLADECP_API_KEY` by the plugin |
 | Codex | Plugin | Plugin, without a key | An entry in `~/.codex/config.toml` |
-| Cursor | Plugin | Plugin, without a key | An entry in `~/.cursor/mcp.json` |
+| Grok Build | Plugin | Plugin, without a key | An entry in `~/.cursor/mcp.json` |
 | Antigravity CLI | Plugin | Plugin, without a key | A server added with `agy mcp add` |
 | OpenCode | Skills folder | An entry in `opencode.json` | Read from `BLADECP_API_KEY` by that entry |
 | Other agents | `skills` CLI | Your agent's MCP settings | Depends on the agent |
@@ -73,13 +73,15 @@ The same result from the command line, with the key sent as a bearer token: `cod
 
 References: [Package your plugin](https://developers.openai.com/plugins/build/plugins), [MCP](https://developers.openai.com/codex/mcp), [Skills](https://developers.openai.com/codex/skills).
 
-## Cursor
+## Grok Build
 
-In Cursor, open **Customize**, choose **From GitHub Repository**, enter `https://github.com/bladecp/skills` and install the `bladecp` plugin with the user or project scope. On Teams and Enterprise plans, an administrator can instead add the repository as a team marketplace in **Dashboard > Plugins & MCPs > Add Marketplace > Import from Repo**.
+Cursor was renamed Grok Build on November 30, 2026. The desktop app still uses the `~/.cursor` folder.
+
+In Grok Build, open **Customize**, choose **From GitHub Repository**, enter `https://github.com/bladecp/skills` and install the `bladecp` plugin with the user or project scope. On Teams and Enterprise plans, an administrator can instead add the repository as a team marketplace in **Dashboard > Plugins & MCPs > Add Marketplace > Import from Repo**.
 
 To try it without importing, copy the repository, or the `bladecp` folder of a release archive, to `~/.cursor/plugins/local/bladecp` and run **Developer: Reload Window**.
 
-**Key.** The plugin's MCP server connects without a key: the documentation and public tools work, and the account tools ask for the BladeCP sign-in where Cursor supports it. To use the account tools with your key, add this entry to `~/.cursor/mcp.json` without removing the servers already there:
+**Key.** The plugin's MCP server connects without a key: the documentation and public tools work, and the account tools ask for the BladeCP sign-in where Grok Build supports it. To use the account tools with your key, add this entry to `~/.cursor/mcp.json` without removing the servers already there:
 
 ```json
 {
@@ -94,7 +96,7 @@ To try it without importing, copy the repository, or the `bladecp` folder of a r
 }
 ```
 
-The variable must be visible to the Cursor process. If the account tools do not show up, open Cursor from a terminal where the variable is exported. If the plugin's `bladecp` server also shows up, turn it off in **Customize** to avoid duplicate documentation tools.
+The variable must be visible to the Grok Build process. If the account tools do not show up, open Grok Build from a terminal where the variable is exported. If the plugin's `bladecp` server also shows up, turn it off in **Customize** to avoid duplicate documentation tools.
 
 **Check.** **Customize** lists the `bladecp` plugin with five skills, and the MCP list shows `bladecp`.
 
@@ -187,6 +189,6 @@ shasum -a 256 -c SHA256SUMS
 On Linux, use `sha256sum -c SHA256SUMS`. The archive contains one `bladecp` folder, which is the plugin root:
 
 - Claude Code: `claude --plugin-dir ./bladecp` loads it for one session.
-- Cursor: copy it to `~/.cursor/plugins/local/bladecp`.
+- Grok Build: copy it to `~/.cursor/plugins/local/bladecp`.
 - Antigravity CLI: `agy plugin install ./bladecp`.
 - OpenCode and other agents: copy `bladecp/skills/` to the agent's skills folder.

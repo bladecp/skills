@@ -1,21 +1,21 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/hero-compact.es.svg">
-    <img src="assets/hero.es.svg" alt="BladeCP Agent Skills. Agent Skills oficiales: enseña a tu agente de IA a operar BladeCP. Cinco skills y el BladeCP MCP para Claude Code, Codex, Cursor, Antigravity y OpenCode. Las aprobaciones son tuyas." width="100%">
+    <img src="assets/hero.es.svg" alt="BladeCP Agent Skills. Agent Skills oficiales: enseña a tu agente de IA a operar BladeCP. Cinco skills y el BladeCP MCP para Claude Code, Codex, Grok Build, Antigravity y OpenCode. Las aprobaciones son tuyas." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <strong>Enseña a tu agente de IA a migrar sitios, gestionar tus servidores, operar como socio y seguir la documentación de BladeCP.</strong><br>
-  Las skills oficiales y el BladeCP MCP para Claude Code, Codex, Cursor, Antigravity CLI y OpenCode.
+  Las skills oficiales y el BladeCP MCP para Claude Code, Codex, Grok Build, Antigravity CLI y OpenCode.
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versi%C3%B3n-0.4.1-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="Versión 0.4.1"></a>
-  <a href="#instalacion"><img src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode-6366f1?style=flat-square&amp;labelColor=1e1b4b" alt="Agentes: Claude Code, Codex, Cursor, Antigravity y OpenCode"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versi%C3%B3n-0.4.2-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="Versión 0.4.2"></a>
+  <a href="#instalacion"><img src="https://img.shields.io/badge/agentes-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Grok%20Build%20%C2%B7%20Antigravity%20%C2%B7%20OpenCode-6366f1?style=flat-square&amp;labelColor=1e1b4b" alt="Agentes: Claude Code, Codex, Grok Build, Antigravity y OpenCode"></a>
   <a href="#skills"><img src="https://img.shields.io/badge/skills-5-7c3aed?style=flat-square&amp;labelColor=1e1b4b" alt="5 skills"></a><br>
   <a href="#mcp"><img src="https://img.shields.io/badge/MCP-24%20herramientas%20de%20lectura-4f46e5?style=flat-square&amp;labelColor=1e1b4b" alt="BladeCP MCP con 24 herramientas de solo lectura"></a>
-  <a href="#calidad"><img src="https://img.shields.io/badge/verificaciones-38%20aprobadas-8b5cf6?style=flat-square&amp;labelColor=1e1b4b" alt="38 verificaciones de release aprobadas en la 0.4.1"></a>
+  <a href="#calidad"><img src="https://img.shields.io/badge/verificaciones-38%20aprobadas-8b5cf6?style=flat-square&amp;labelColor=1e1b4b" alt="38 verificaciones de release aprobadas en la 0.4.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-4338ca?style=flat-square&amp;labelColor=1e1b4b" alt="Licencia MIT"></a>
   <a href="https://github.com/bladecp/skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/bladecp/skills/ci.yml?branch=main&amp;style=flat-square&amp;labelColor=1e1b4b&amp;label=CI%20p%C3%BAblico" alt="Estado del CI público"></a>
 </p>
@@ -23,9 +23,9 @@
 <p align="center">
   <a href="#instalacion"><strong>Instalar</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/bladecp/skills/releases/tag/v0.4.1">Notas de la versión</a>
+  <a href="https://github.com/bladecp/skills/releases/tag/v0.4.2">Notas de la versión</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/bladecp/skills/releases/download/v0.4.1/SHA256SUMS">Checksum SHA-256</a>
+  <a href="https://github.com/bladecp/skills/releases/download/v0.4.2/SHA256SUMS">Checksum SHA-256</a>
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@
 
 Las BladeCP Agent Skills son el plugin oficial de BladeCP para agentes de programación. Enseñan a tu agente a migrar un sitio de cPanel a BladeCP, a consultar y gestionar tus servidores, dominios, apps y WordPress y, si eres socio de BladeCP, a operar los servicios de tus clientes, todo con la BladeCP CLI, a escribir el código que llama a los Modelos de IA de BladeCP y a seguir la documentación de [BladeCP Developers](https://developers.bladecp.com/es). El plugin también conecta el servidor BladeCP MCP, que ofrece la documentación y orientación sobre los productos a cualquier persona y, cuando inicias sesión con BladeCP o usas tu clave de API, datos de tu cuenta solo de lectura.
 
-El paquete sigue el formato [Agent Skills](https://agentskills.io) e incluye manifiestos de plugin para Claude Code, Codex, Cursor y Antigravity, además de un manifiesto portátil [Agent Plugins](https://agent-plugins.org). OpenCode y otros agentes instalan las skills y conectan el servidor MCP directamente. Guía para cada agente: https://developers.bladecp.com/es/agents
+El paquete sigue el formato [Agent Skills](https://agentskills.io) e incluye manifiestos de plugin para Claude Code, Codex, Grok Build y Antigravity, además de un manifiesto portátil [Agent Plugins](https://agent-plugins.org). OpenCode y otros agentes instalan las skills y conectan el servidor MCP directamente. Guía para cada agente: https://developers.bladecp.com/es/agents
 
 <a id="skills"></a>
 
@@ -73,7 +73,7 @@ Las skills se cargan automáticamente cuando la conversación trata de su tema. 
 | --- | --- |
 | Skills | `bladecp`, `bladecp-migrate`, `bladecp-servers`, `bladecp-partner` y `bladecp-ai-models`, en el formato Agent Skills |
 | Servidor MCP | Un único servidor, `bladecp`, en `https://mcp.bladecp.com/mcp` |
-| Manifiestos | Claude Code, Codex, Cursor, Antigravity y Agent Plugins |
+| Manifiestos | Claude Code, Codex, Grok Build, Antigravity y Agent Plugins |
 | BladeCP CLI | Se ejecuta bajo demanda con `npx @bladecp/cli@0.5.0`; versión 0.4.0 o posterior para los comandos de servidor, de socio y `bladecp api`, 0.5.0 para GPU, Modelos de IA y saldo. Necesita Node.js 20 o posterior y tiene su propio inicio de sesión |
 
 ## Arquitectura
@@ -105,7 +105,7 @@ El agente carga las skills, las skills deciden qué herramienta de BladeCP sirve
 | --- | --- | --- |
 | **Claude Code** | `claude plugin marketplace add bladecp/skills`<br>`claude plugin install bladecp@bladecp` | Automático: el plugin lee `BLADECP_API_KEY` |
 | **Codex** | `codex plugin marketplace add bladecp/skills`<br>`codex plugin add bladecp@bladecp` | Una entrada en `~/.codex/config.toml` |
-| **Cursor** | **Customize** › **From GitHub Repository** › `https://github.com/bladecp/skills` | Una entrada en `~/.cursor/mcp.json` |
+| **Grok Build** | **Customize** › **From GitHub Repository** › `https://github.com/bladecp/skills` | Una entrada en `~/.cursor/mcp.json` |
 | **Antigravity CLI** | `agy plugin install https://github.com/bladecp/skills` | Un servidor agregado con `agy mcp add` |
 | **OpenCode** | Copia `skills/` en `~/.config/opencode/skills/` | Una entrada en `opencode.json` |
 | **Otros agentes** | `npx -y skills add bladecp/skills --skill '*'` | La configuración de MCP de tu agente |
@@ -150,11 +150,13 @@ env_http_headers = { "X-API-KEY" = "BLADECP_API_KEY" }
 
 Con esta entrada, Codex muestra un único servidor `bladecp`, que envía la clave. Si la variable está vacía o no existe, Codex no envía la cabecera y el servidor funciona como sin clave.
 
-### Cursor
+### Grok Build
 
-En Cursor, abre **Customize**, elige **From GitHub Repository**, escribe `https://github.com/bladecp/skills` e instala el plugin `bladecp`. Para probarlo sin importarlo, copia el repositorio en `~/.cursor/plugins/local/bladecp` y ejecuta **Developer: Reload Window**.
+Cursor pasó a llamarse Grok Build el 30 de noviembre de 2026. La app de escritorio sigue usando la carpeta `~/.cursor`.
 
-Igual que en Codex, el servidor del plugin se conecta **sin clave**: las herramientas de documentación y las públicas funcionan, y las herramientas de la cuenta piden el inicio de sesión de BladeCP donde Cursor lo admite. Para usar las herramientas de la cuenta con tu clave, agrega esto a `~/.cursor/mcp.json`, sin quitar los servidores que ya están ahí:
+En Grok Build, abre **Customize**, elige **From GitHub Repository**, escribe `https://github.com/bladecp/skills` e instala el plugin `bladecp`. Para probarlo sin importarlo, copia el repositorio en `~/.cursor/plugins/local/bladecp` y ejecuta **Developer: Reload Window**.
+
+Igual que en Codex, el servidor del plugin se conecta **sin clave**: las herramientas de documentación y las públicas funcionan, y las herramientas de la cuenta piden el inicio de sesión de BladeCP donde Grok Build lo admite. Para usar las herramientas de la cuenta con tu clave, agrega esto a `~/.cursor/mcp.json`, sin quitar los servidores que ya están ahí:
 
 ```json
 {
@@ -169,7 +171,7 @@ Igual que en Codex, el servidor del plugin se conecta **sin clave**: las herrami
 }
 ```
 
-La variable debe ser visible para el proceso de Cursor: si las herramientas de la cuenta no aparecen, abre Cursor desde una terminal donde esté exportada. Si el servidor `bladecp` del plugin también aparece en la lista de MCP, desactívalo en **Customize** para no duplicar las herramientas de documentación.
+La variable debe ser visible para el proceso de Grok Build: si las herramientas de la cuenta no aparecen, abre Grok Build desde una terminal donde esté exportada. Si el servidor `bladecp` del plugin también aparece en la lista de MCP, desactívalo en **Customize** para no duplicar las herramientas de documentación.
 
 ### Antigravity CLI
 
@@ -229,7 +231,7 @@ Después, agrega el servidor MCP a tu agente: dirección `https://mcp.bladecp.co
 
 - **Claude Code:** ejecuta `claude plugin marketplace update bladecp` y `claude plugin update bladecp@bladecp` y abre una nueva sesión.
 - **Codex:** ejecuta `codex plugin marketplace upgrade bladecp` y `codex plugin add bladecp@bladecp` y abre una nueva sesión.
-- **Cursor:** actualiza el plugin en **Customize**, o reemplaza la copia local y recarga la ventana.
+- **Grok Build:** actualiza el plugin en **Customize**, o reemplaza la copia local y recarga la ventana.
 - **Antigravity CLI:** vuelve a ejecutar el comando `agy plugin install`.
 - **OpenCode y otros agentes:** vuelve a copiar las skills, o ejecuta `npx -y skills update`.
 
@@ -304,9 +306,9 @@ Este repositorio incluye el control público de estructura e higiene (`scripts/c
 | `skills/<nombre>/SKILL.md` | Skills en el formato Agent Skills |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Plugin y marketplace de Claude Code |
 | `.mcp.json` | Servidor MCP con la clave leída del entorno, usado por Claude Code |
-| `plugin.json`, `mcp.json` | Manifiesto portátil Agent Plugins y servidor MCP, usados por Codex y Cursor |
+| `plugin.json`, `mcp.json` | Manifiesto portátil Agent Plugins y servidor MCP, usados por Codex y Grok Build |
 | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | Presentación y marketplace de Codex |
-| `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` | Plugin y marketplace de Cursor |
+| `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json` | Plugin y marketplace de Grok Build |
 | `mcp_config.json` | Servidor MCP de Antigravity |
 | `assets/` | Icono del plugin, logos de BladeCP y el arte del README |
 | `docs/` | Guías de instalación, seguridad, solución de problemas, releases y gobernanza |
@@ -360,7 +362,7 @@ De la variable de entorno a `mcp.bladecp.com`, en una cabecera. El MCP la usa so
 </details>
 
 <details>
-<summary><strong>¿Por qué Codex, Cursor y Antigravity necesitan una entrada más para la clave?</strong></summary>
+<summary><strong>¿Por qué Codex, Grok Build y Antigravity necesitan una entrada más para la clave?</strong></summary>
 
 Sus plugins no leen una cabecera desde una variable de entorno, así que el servidor del plugin se conecta sin clave: las herramientas de documentación y las públicas funcionan, y las herramientas de la cuenta piden el inicio de sesión de BladeCP donde el agente lo admite. La entrada de configuración indicada para cada agente agrega la clave, y las herramientas de la cuenta funcionan directamente.
 

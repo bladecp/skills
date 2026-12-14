@@ -47,7 +47,7 @@ Where the key is stored depends on the agent:
 
 | Agent | Where the key lives |
 | --- | --- |
-| Claude Code, Codex, Cursor, OpenCode | Only in the environment variable. The configuration files contain the variable name. |
+| Claude Code, Codex, Grok Build, OpenCode | Only in the environment variable. The configuration files contain the variable name. |
 | Antigravity CLI | As a value in `~/.gemini/config/mcp_config.json`, because Antigravity does not document variable expansion in MCP headers. Keep the file private and update it after rotating the key. |
 
 This repository contains no secrets. Its configuration files only reference variable names, and the public tree check rejects credential-like values.

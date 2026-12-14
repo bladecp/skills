@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "What BladeCP offers, which tool fits, API keys and safety rules.",
+      "skills": ["bladecp"]
+    },
+    {
+      "title": "Sites and servers",
+      "description": "Move cPanel sites and run your servers, domains, apps and WordPress.",
+      "skills": ["bladecp-migrate", "bladecp-servers"]
+    },
+    {
+      "title": "AI and partners",
+      "description": "Call BladeCP AI models and run your customers' services with a partner key.",
+      "skills": ["bladecp-ai-models", "bladecp-partner"]
+    }
+  ]
+}

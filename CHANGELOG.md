@@ -2,6 +2,19 @@
 
 All notable changes to BladeCP Agent Skills are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-14
+
+Cursor is now Grok Build.
+
+### Changed
+
+- The READMEs, the installation and troubleshooting guides, the security guide and the skills `bladecp` and `bladecp-servers` call the desktop app Grok Build, its name since November 30, 2026. The app still uses the `~/.cursor` folder, so the paths, the `.cursor-plugin` manifests and the install steps stay the same.
+- The README artwork lists Claude Code, Codex, Grok Build, Antigravity and OpenCode.
+
+### Added
+
+- `skills.sh.json` groups the five skills on the repository page of skills.sh: start here, sites and servers, and AI and partners. It is not part of the plugin archive.
+
 ## [0.4.1] - 2026-12-12
 
 Closing a server now says what actually happens to its data.
